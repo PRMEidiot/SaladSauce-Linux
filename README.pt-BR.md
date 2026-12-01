@@ -47,7 +47,7 @@ Valem só na sessão live. O instalador pede para você criar o seu próprio usu
 
 - Testado: boot **BIOS** em VM (qemu/KVM), menu, desktop e init sysVinit.
 - Testado: boot **UEFI** do sistema ao vivo em hardware real (a partir de um pendrive Ventoy).
-- **Não testado:** a instalação em disco.
+- Testado: **instalação em disco** com o instalador incluído (funciona na ISO atual).
 
 ## Como foi feito
 

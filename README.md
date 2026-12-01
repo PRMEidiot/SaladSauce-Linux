@@ -48,7 +48,7 @@ These only apply to the live session. The installer asks you to create your own 
 
 - Tested: **BIOS** boot in a VM (qemu/KVM), boot menu, desktop and sysVinit init.
 - Tested: **UEFI** boot of the live system on real hardware (from a Ventoy USB stick).
-- **Not tested:** installation to disk.
+- Tested: **installation to disk** with the bundled installer (works on the current ISO).
 
 ## How it was built
 
