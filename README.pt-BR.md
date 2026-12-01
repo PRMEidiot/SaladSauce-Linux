@@ -54,9 +54,16 @@ Valem só na sessão live. O instalador pede para você criar o seu próprio usu
 1. Extrair a ISO original e o `linuxfs` (squashfs zstd, blocos de 256 KB).
 2. Remover pacotes em um `chroot` (`apt-get purge`, com simulação `-s` antes).
 3. Trocar a identidade (ver acima) e o logo/título do menu BIOS com [`scripts/rebrand_gfx.py`](scripts/rebrand_gfx.py).
-4. Recomprimir e gerar a ISO com [`scripts/build-iso.sh`](scripts/build-iso.sh), que reaproveita a configuração de boot da ISO original (`xorriso -boot_image any replay`).
+4. Trocar a identidade do menu UEFI (GRUB) e tornar o sysVinit o init padrão com [`scripts/rebrand_grub.py`](scripts/rebrand_grub.py).
+5. Renomear o kernel moderno para `vmlinuz` (a checagem de mídia do instalador exige esse nome), recomprimir e gerar a ISO com [`scripts/build-iso.sh`](scripts/build-iso.sh), que reaproveita a configuração de boot da ISO original (`xorriso -boot_image any replay`).
 
 Os scripts assumem a estrutura `~/saladsauce/{iso,work}` e foram escritos para este build específico; são um registro do processo, não um instalador genérico.
+
+## Problemas conhecidos (corrigidos na ISO atual)
+
+- O instalador confere `linuxfs`, `initrd.gz` **e `vmlinuz`** contra os arquivos `.md5`. Se `vmlinuz` não existir, ele mostra
+  "The installation media is corrupt". O primeiro upload desta ISO tinha esse erro.
+- O init padrão do GRUB é a primeira entrada de `inits` em `boot/grub/config/init.cfg`, e não um parâmetro do kernel.
 
 ## Licença
 
