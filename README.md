@@ -35,10 +35,20 @@ made for personal use. It boots with **sysVinit** by default and uses the **IceW
 
 After installing, run `sudo apt update` before installing any package (the ISO ships with empty `apt` lists).
 
+## Default login (live session)
+
+| User | Password |
+|---|---|
+| `demo` | `demo` |
+| `root` | `root` |
+
+These only apply to the live session. The installer asks you to create your own user and password.
+
 ## Test status
 
 - Tested: **BIOS** boot in a VM (qemu/KVM), boot menu, desktop and sysVinit init.
-- **Not tested:** UEFI boot, installation to disk, and real hardware.
+- Tested: **UEFI** boot of the live system on real hardware (from a Ventoy USB stick).
+- **Not tested:** installation to disk.
 
 ## How it was built
 

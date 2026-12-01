@@ -34,10 +34,20 @@ feito para uso pessoal. Boot padrão com **sysVinit** e desktop **IceWM**.
 
 Depois de instalar, rode `sudo apt update` antes de instalar qualquer pacote (a lista do `apt` vai vazia na ISO).
 
+## Login padrão (sessão live)
+
+| Usuário | Senha |
+|---|---|
+| `demo` | `demo` |
+| `root` | `root` |
+
+Valem só na sessão live. O instalador pede para você criar o seu próprio usuário e senha.
+
 ## Estado dos testes
 
 - Testado: boot **BIOS** em VM (qemu/KVM), menu, desktop e init sysVinit.
-- **Não testado:** boot UEFI, a instalação em disco e hardware real.
+- Testado: boot **UEFI** do sistema ao vivo em hardware real (a partir de um pendrive Ventoy).
+- **Não testado:** a instalação em disco.
 
 ## Como foi feito
 
