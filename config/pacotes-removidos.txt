@@ -1,0 +1,18 @@
+# Pacotes removidos (apt-get purge) da ISO antiX 26.1 full.
+# O apt também removeu automaticamente dependências órfãs: libreoffice-l10n-*,
+# firmware-qcom-media e o metapacote antix-acoustic-colours (2059 -> 2018 pacotes).
+firmware-marvell-prestera
+firmware-netronome
+firmware-qcom-dsp
+firmware-qcom-soc
+hunspell-tr
+libreoffice-calc
+libreoffice-common
+libreoffice-core
+libreoffice-writer
+linux-headers-5.10.256-antix.1-amd64-smp
+linux-headers-6.6.139-antix.1-amd64-smp
+linux-image-5.10.256-antix.1-amd64-smp
+locales-all
+lsp-plugins-lv2
+zam-plugins
