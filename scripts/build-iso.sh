@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reconstrói a ISO SaladSauce a partir de ~/saladsauce/work (rootfs + iso).
+# Rebuilds the SaladSauce ISO from ~/saladsauce/work (rootfs + iso).
 set -euo pipefail
 W=$HOME/saladsauce/work
 SRC=$HOME/saladsauce/iso/antiX-26.1_x64-full.iso

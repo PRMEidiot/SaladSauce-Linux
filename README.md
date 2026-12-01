@@ -1,52 +1,56 @@
 # SaladSauce Linux 1.0
 
-Remaster **mais leve** do [antiX Linux](https://antixlinux.com) 26.1 (full, 64-bit, base Debian 13 "trixie"),
-feito para uso pessoal. Boot padrão com **sysVinit** e desktop **IceWM**.
+**English** · [Português](README.pt-BR.md)
 
-> **Crédito:** o SaladSauce Linux é um derivado do antiX Linux e do Debian. Todo o sistema por baixo
-> continua sendo antiX/Debian, com os mesmos repositórios e pacotes. Este projeto só enxuga e troca a identidade visual.
-> Não é um projeto oficial do antiX nem do Debian.
+A **lighter remaster** of [antiX Linux](https://antixlinux.com) 26.1 (full, 64-bit, Debian 13 "trixie" base),
+made for personal use. It boots with **sysVinit** by default and uses the **IceWM** desktop.
 
-## O que mudou em relação ao antiX 26.1 full
+> **Credit:** SaladSauce Linux is a derivative of antiX Linux and Debian. Everything underneath is still
+> antiX/Debian, with the same repositories and packages. This project only trims the image and changes the branding.
+> It is not an official antiX or Debian project.
+
+## What changed compared to antiX 26.1 full
 
 | | antiX 26.1 full | SaladSauce 1.0 |
 |---|---|---|
-| Tamanho da ISO | ~2,45 GB | ~1,79 GB |
-| Sistema descompactado | ~7,2 GB | ~5,3 GB |
-| Pacotes | 2059 | 2018 |
-| Init padrão | runit | **sysVinit** |
-| RAM após o boot (VM 2 GB) | — | ~230 MB |
+| ISO size | ~2.45 GB | ~1.79 GB |
+| Unpacked system | ~7.2 GB | ~5.3 GB |
+| Packages | 2059 | 2018 |
+| Default init | runit | **sysVinit** |
+| RAM after boot (2 GB VM) | — | ~230 MB |
 
-- Removidos: LibreOffice, kernel 5.10 "Legacy" e os `headers`, plugins de áudio profissionais,
-  firmwares de hardware de servidor/celular, `locales-all` e `hunspell-tr` (lista em
-  [`config/pacotes-removidos.txt`](config/pacotes-removidos.txt)).
-- Ajustes de memória em [`config/99-saladsauce.conf`](config/99-saladsauce.conf) (`swappiness=10`, cache de arquivos mais equilibrado).
-- Identidade **SaladSauce**: `os-release`, `lsb-release`, hostname, menu de boot (BIOS e UEFI), conky,
-  instalador e ícones. Mantive `ID=debian` e a pasta `/antiX/` da ISO porque o `apt` e o boot dependem deles.
+- Removed: LibreOffice, the "Legacy" 5.10 kernel and kernel headers, professional audio plugins,
+  server/phone hardware firmware, `locales-all` and `hunspell-tr` (full list in
+  [`config/removed-packages.txt`](config/removed-packages.txt)).
+- Memory tuning in [`config/99-saladsauce.conf`](config/99-saladsauce.conf) (`swappiness=10`, more balanced file cache).
+- **SaladSauce** branding: `os-release`, `lsb-release`, hostname, boot menu (BIOS and UEFI), conky,
+  installer and icons. `ID=debian` and the ISO's `/antiX/` folder are kept because `apt` and the boot process depend on them.
+- The system language is English (`en_US.UTF-8`, US keyboard).
 
-## Como usar
+## Usage
 
-1. Baixe a ISO em **Releases** e confira o checksum: `sha256sum -c SaladSauce-Linux-1.0_x64.iso.sha256`
-2. Grave num pendrive (cuidado: apaga o pendrive): `sudo dd if=SaladSauce-Linux-1.0_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync`
-3. Dê boot pelo pendrive. Para instalar, use o ícone **Install SaladSauce** no desktop.
+1. Download the ISO from **Releases** and verify the checksum: `sha256sum -c SaladSauce-Linux-1.0_x64.iso.sha256`
+2. Write it to a USB stick (careful: this erases the stick): `sudo dd if=SaladSauce-Linux-1.0_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync`
+3. Boot from the USB stick. To install, use the **Install SaladSauce** icon on the desktop.
 
-Depois de instalar, rode `sudo apt update` antes de instalar qualquer pacote (a lista do `apt` vai vazia na ISO).
+After installing, run `sudo apt update` before installing any package (the ISO ships with empty `apt` lists).
 
-## Estado dos testes
+## Test status
 
-- Testado: boot **BIOS** em VM (qemu/KVM), menu, desktop e init sysVinit.
-- **Não testado:** boot UEFI, a instalação em disco e hardware real.
+- Tested: **BIOS** boot in a VM (qemu/KVM), boot menu, desktop and sysVinit init.
+- **Not tested:** UEFI boot, installation to disk, and real hardware.
 
-## Como foi feito
+## How it was built
 
-1. Extrair a ISO original e o `linuxfs` (squashfs zstd, blocos de 256 KB).
-2. Remover pacotes em um `chroot` (`apt-get purge`, com simulação `-s` antes).
-3. Trocar a identidade (ver acima) e o logo/título do menu BIOS com [`scripts/rebrand_gfx.py`](scripts/rebrand_gfx.py).
-4. Recomprimir e gerar a ISO com [`scripts/build-iso.sh`](scripts/build-iso.sh), que reaproveita a configuração de boot da ISO original (`xorriso -boot_image any replay`).
+1. Extract the original ISO and its `linuxfs` (zstd squashfs, 256 KB blocks).
+2. Remove packages in a `chroot` (`apt-get purge`, simulating with `-s` first).
+3. Change the branding (see above) and the BIOS boot menu logo/title with [`scripts/rebrand_gfx.py`](scripts/rebrand_gfx.py).
+4. Recompress and build the ISO with [`scripts/build-iso.sh`](scripts/build-iso.sh), which reuses the original ISO's boot setup (`xorriso -boot_image any replay`).
 
-Os scripts assumem a estrutura `~/saladsauce/{iso,work}` e foram escritos para este build específico; são um registro do processo, não um instalador genérico.
+The scripts assume the `~/saladsauce/{iso,work}` layout and were written for this specific build; they are a record of the
+process, not a generic installer.
 
-## Licença
+## License
 
-O sistema herda as licenças dos seus pacotes (majoritariamente GPL), como no antiX e no Debian. Os scripts deste repositório
-estão sob a licença MIT. O código-fonte dos pacotes está disponível nos repositórios do Debian e do antiX.
+The system inherits the licenses of its packages (mostly GPL), like antiX and Debian. The scripts and config files in this
+repository are under the MIT license. Source code for the packages is available from the Debian and antiX repositories.
